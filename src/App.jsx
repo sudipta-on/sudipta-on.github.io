@@ -1,38 +1,28 @@
-// src/App.jsx
-import React from 'react';
-import Hero from './components/Hero';
-import About from './components/About';
-import Education from './components/Education';
-import Research from './components/ResearchInterests';
-import Navbar from './components/Navbar';
-import Publications from './components/Publications';
-import Layout from './components/Layout';
-import Experience from './components/Experience';
-// import Gallery from './components/Gallery';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import React from "react";
+import { Routes, Route } from "react-router-dom";
 
+import Layout from "./components/layout/Layout";
 
+import Home from "./pages/Home/Home";
+import Education from "./pages/Education";
+import Experience from "./pages/Experience";
+import Publications from "./pages/Publications";
+import Gallery from "./pages/Gallery";
+import GameZone from "./pages/GameZone";
+import Contact from "./pages/Contact";
 
-function App() {
-
+export default function App() {
   return (
-    <div className="bg-slate-950 text-white min-h-screen">
-      <Layout>
-      <Navbar/>
-      <Hero />
-      <About />
-      <Research />
-      <Education />
-      <Experience />
-      <Publications/>
-      {/* <Gallery /> */}
-      <Contact />
-      <Footer />
-
-      </Layout>
-    </div>
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/education" element={<Education />} />
+        <Route path="/experience" element={<Experience />} />
+        <Route path="/publications" element={<Publications />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/game-zone" element={<GameZone />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </Layout>
   );
 }
-
-export default App;

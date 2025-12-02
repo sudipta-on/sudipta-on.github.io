@@ -15,7 +15,6 @@ const Hero = () => {
     title: "Home | Sudipta Majumder",
     description:
       "Sudipta Majumder — Quantum Machine Learning, Quantum State Control, QML research portfolio. IIT Kharagpur.",
-    keywords: "quantum computing, qml, bec, amqi, iitkgp, kharagpur, iit kharagpur, s majumder, sudipta, sudipa Majumder, Sudipta, KGP"
   });
 
   useEffect(() => {
@@ -67,8 +66,10 @@ const Hero = () => {
           </h2>
 
           <p className="hero-description">
-            A passionate researcher working on Quantum Computing, Quantum Machine Learning and Quantum Graph Machine Learning at IIT
-            Kharagpur. Exploring new techniques to bridge Quantum Computing and Machine Learning.
+            A passionate researcher working on Quantum Computing, Quantum
+            Machine Learning and Quantum Graph Machine Learning at IIT
+            Kharagpur. Exploring new techniques to bridge Quantum Computing and
+            Machine Learning.
           </p>
 
           {/* SOCIAL ICONS */}
@@ -84,7 +85,7 @@ const Hero = () => {
               <FaLinkedin />
             </a>
 
-            <a href="https://scholar.google.com/citations?user=QufoZPUAAAAJ&hl=en" target="_blank">
+            <a href="https://scholar.google.com" target="_blank">
               <FaGraduationCap />
             </a>
 
@@ -97,12 +98,12 @@ const Hero = () => {
           </div>
 
           {/* BUTTONS */}
-          {/* <a href="/contact" className="hero-button">
+          <a href="/contact" className="hero-button">
             Get in Touch
-          </a> */}
+          </a>
 
-          <a href="https://drive.google.com/uc?export=download&id=1i2hO5LmUBmuNyW4o2oFpg9H6B4q9Us3F" className="hero-button hero-button-space">
-            Download CV
+          <a href="/" className="hero-button hero-button-space">
+            Open CV
           </a>
         </div>
 

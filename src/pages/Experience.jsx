@@ -2,44 +2,19 @@ import React from "react";
 import FlipCard from "./FlipCard";
 import useSEO from "../hooks/useSEO";
 
-
 const internships = [
   {
     title: "Research Intern",
     subtitle: "IISER Bhopal • Summer 2024",
-    shortDesc:
-      "Investigated quantum many-body systems using Neural Quantum States (NQS) and NetKet.",
+    shortDesc: "Explored Quantum Many-Body Physics using NetKet",
     backDescription:
-      "Conducted research on quantum many-body physics using Neural Quantum States and variational Monte Carlo methods. Implemented simulations in NetKet to approximate ground-state wavefunctions and analyze system dynamics.",
+      "Worked on Quantum Monte Carlo simulations, Neural Quantum States (NQS), and ground-state approximations using NetKet.",
     link: "https://drive.google.com/file/d/1Kn4iohZ3EIMQp9ydTvgwjcaD8wV-rNM0/view?usp=sharing",
     linkText: "Report",
   },
 ];
+
 const conferences = [
-  {
-    title: "Platinum Jubliee Conference on Contemporary Physics",
-    subtitle: "IIT Kharagpur • 2026",
-    shortDesc:
-      "Presented research on Quantum Graph Recurrent Neural Networks.",
-    backDescription:
-      "Presented a poster on Quantum Graph Recurrent Neural Networks for modeling Hamiltonian dynamics, highlighting the integration of machine learning with quantum systems.",
-  },
-  {
-    title: "Quantum Machine Learning for Healthcare",
-    subtitle: "India AI Pre-Summit • 2026",
-    shortDesc:
-      "Explored quantum machine learning applications in healthcare systems.",
-    backDescription:
-      "Participated in expert-led sessions on quantum machine learning with a focus on healthcare applications, including hands-on exposure to algorithms such as QAOA for combinatorial optimization.",
-  },
-  {
-    title: "Indian Symposium on Machine Learning (InDOML)",
-    subtitle: "BITS Hyderabad • 2025",
-    shortDesc:
-      "Engaged with academic and industrial advancements in machine learning.",
-    backDescription:
-      "Interacted with leading research groups and industry practitioners, gaining insights into current trends, challenges, and collaborative opportunities in machine learning.",
-  },
   {
     title: "Qiskit Fall Fest 2025",
     subtitle: "IISc Bangalore • 2025",

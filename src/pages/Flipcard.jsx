@@ -1,14 +1,15 @@
+// components/FlipCard.jsx
 import React, { useState } from "react";
 
 const FlipCard = ({ title, subtitle, shortDesc, backDescription, link, linkText }) => {
-  const [clicked, setClicked] = useState(false);
+  const [flipped, setFlipped] = useState(false);
 
   return (
     <div
       className="flip-card"
-      onClick={() => setClicked(prev => !prev)}
+      onClick={() => setFlipped(!flipped)}
     >
-      <div className={`flip-inner ${clicked ? "clicked" : ""}`}>
+      <div className={`flip-inner ${flipped ? "flipped" : ""}`}>
         
         {/* FRONT */}
         <div className="flip-front">
@@ -24,7 +25,7 @@ const FlipCard = ({ title, subtitle, shortDesc, backDescription, link, linkText 
               rel="noopener noreferrer"
               className="flip-link"
             >
-              {linkText || "PDF"}
+              {linkText ? linkText : "PDF"}
             </a>
           )}
         </div>
