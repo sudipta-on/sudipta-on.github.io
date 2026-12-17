@@ -1,23 +1,23 @@
-import React from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import ParticlesBG from "./ParticlesBG";
+import Background from "./Background";
+import BackToTop from "./BackToTop";
 
 export default function Layout({ children }) {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
+
   return (
-    <div className="min-h-screen relative text-white overflow-hidden">
-
-      {/* Particle Network Background */}
-      <ParticlesBG />
-
-      {/* Floating Glass Navbar */}
+    <div className="app">
+      <Background />
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <Navbar />
-
-      <main className="flex-1 pt-20 px-4 relative z-10">
+      <main id="main" className="main" tabIndex={-1}>
         {children}
       </main>
-
       <Footer />
+      <BackToTop />
     </div>
   );
 }

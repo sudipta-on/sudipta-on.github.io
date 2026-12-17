@@ -1,63 +1,28 @@
-// src/pages/GameZone.jsx
-import React from "react";
-import useSEO from "../hooks/useSEO";
+import { FiArrowUpRight } from "react-icons/fi";
+import SectionHeading from "../components/ui/SectionHeading";
+import TiltCard from "../components/ui/TiltCard";
+import Reveal from "../components/ui/Reveal";
+import { GAMES } from "../data/content";
 
 export default function GameZone() {
-  useSEO({
-    title: "Game Zone | Sudipta Majumder",
-    description: "Play mini games created by Sudipta Majumder.",
-  });
-
-  const games = [
-    
-    {
-      title: "Tic Tac Toe",
-      desc: "Classic brain game vs AI or friend.",
-      img: "/qgames/tic_tac_toe.png",
-      link: "https://game-zone-self.vercel.app/tic-tac-toe",
-    },
-    {
-      title: "Quantum Tetris",
-      desc: "Classical Tetris game with adaption of Quantum Uncertainity.",
-      img: "/qgames/q_tetris.png",
-      link: "https://game-zone-self.vercel.app/qtetris",
-    },
-    {
-      title: "Flappy Bird",
-      desc: "A simple flying game with smooth controls.",
-      img: "/qgames/flappy_bird.png",
-      link: "https://game-zone-self.vercel.app/flappy",
-    },
-  ];
-
   return (
-    <section className="game-zone">
-      {/* Page Heading */}
-      <h2 className="game-title">Game Zone</h2>
-
-      {/* Game Cards */}
-      <div className="game-grid">
-        {games.map((game, idx) => (
-          <a
-            key={idx}
-            href={game.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="game-card"
-          >
-            <div className="game-thumb">
-              <img src={game.img} alt={game.title} />
-            </div>
-
-            <h3 className="game-name">{game.title}</h3>
-            <p className="game-desc">{game.desc}</p>
-          </a>
-        ))}
-      </div>
-
-      {/* Coming Soon Text */}
-      <div className="coming-soon-box">
-        <p className="coming-soon-text">✨ More games coming soon… ✨</p>
+    <section className="section page-top" aria-labelledby="games-title">
+      <div className="container">
+        <SectionHeading level={1} id="games-title" eyebrow="Play" accent="Game" title="Zone" />
+        <div className="card-grid">
+          {GAMES.map((g, i) => (
+            <Reveal key={g.title} delay={i * 0.06}>
+              <TiltCard as="a" href={g.link} target="_blank" rel="noopener noreferrer" className="card game-card">
+                <div className="game-thumb">
+                  <img src={g.img} alt={`${g.title} screenshot`} loading="lazy" />
+                </div>
+                <h2 className="game-name">{g.title} <FiArrowUpRight aria-hidden="true" /></h2>
+                <p className="muted">{g.desc}</p>
+              </TiltCard>
+            </Reveal>
+          ))}
+        </div>
+        <p className="center-text muted coming-soon">✨ More games coming soon… ✨</p>
       </div>
     </section>
   );

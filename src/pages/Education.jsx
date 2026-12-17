@@ -1,93 +1,51 @@
-import React, { useRef } from "react";
-import useSEO from "../hooks/useSEO";
+import { motion, useScroll } from "framer-motion";
+import { useRef } from "react";
+import SectionHeading from "../components/ui/SectionHeading";
+import TiltCard from "../components/ui/TiltCard";
+import Reveal from "../components/ui/Reveal";
+import { EDUCATION } from "../data/content";
 
-const educationData = [
-  {
-    id: 1,
-    title: "Ph.D. in Physics",
-    institute: "IIT Kharagpur",
-    duration: "2025 - Ongoing",
-    logo: "/logos/iitkgp.png",
-    description:
-      "Pursuing research in Quantum Machine Learning under Prof. Sonjoy Majumder. My work explores hybrid quantum–classical learning frameworks, QGNNs, and data-driven control of quantum systems.",
-    color: "blue-cyan",
-  },
-  {
-    id: 2,
-    title: "M.Sc. in Physics",
-    institute: "IIT Kharagpur",
-    duration: "2023 – 2025",
-    logo: "/logos/iitkgp.png",
-    description:
-      "Completed my M.Sc. in Physics with specialization in quantum computing and quantum machine learning under Prof. Sonjoy Majumder. This phase strengthened my foundations in quantum information, machine learning, and computational physics.",
-    color: "blue-cyan",
-  },
-  {
-    id: 3,
-    title: "B.Sc. in Physics",
-    institute: "Chakdaha College, University of Kalyani",
-    duration: "2020 – 2023",
-    logo: "/logos/ku.webp",
-    description:
-      "Built strong foundations in classical and quantum physics while developing computational skills in Python and numerical modeling.",
-    color: "purple-pink",
-  },
-  {
-    id: 4,
-    title: "Higher Secondary (Science)",
-    institute: "WBCHSE",
-    duration: "2018 – 2020",
-    logo: "/logos/WBCHSE.png",
-    description:
-      "Developed strong aptitude in science and mathematics, laying the groundwork for pursuing physics academically.",
-    color: "emerald-green",
-  },
-];
-
-const Education = () => {
-  const containerRef = useRef(null);
-
-  useSEO({
-    title: "Education | Sudipta Majumder",
-    description:
-      "Academic background and education timeline of Sudipta Majumder.",
-  });
+export default function Education() {
+  const listRef = useRef(null);
+  // The timeline line "draws" itself as you scroll through the list.
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 80%", "end 60%"] });
 
   return (
-    <section id="education" className="education-section">
-      <div className="education-wrapper" ref={containerRef}>
-        <h2 className="education-title">Education</h2>
+    <section className="section page-top" aria-labelledby="edu-title">
+      <div className="container narrow">
+        <SectionHeading
+          level={1}
+          id="edu-title"
+          eyebrow="Academic journey"
+          accent="Education"
+          subtitle="From higher secondary science to doctoral research in quantum machine learning."
+        />
 
-        <div className="education-list">
-          {educationData.map((edu) => (
-            <div key={edu.id} className="edu-card">
+        <ol className="timeline" ref={listRef}>
+          <span className="timeline-rail" aria-hidden="true">
+            <motion.span className="timeline-rail-fill" style={{ scaleY: scrollYProgress }} />
+          </span>
 
-              {/* Logo Section */}
-              <div className="edu-logo-container">
-                <div className={`edu-logo ${edu.color}`}>
-                  <img src={edu.logo} alt={edu.institute} className="edu-logo-img" />
+          {EDUCATION.map((edu, i) => (
+            <Reveal as="li" key={edu.title} className="timeline-item" delay={i * 0.05}>
+              <span className={`timeline-dot ${edu.current ? "is-current" : ""}`} aria-hidden="true" />
+              <TiltCard as="article" className="card edu-card" max={6}>
+                <div className="edu-logo">
+                  <img src={edu.logo} alt={`${edu.institute} logo`} width="64" height="64" loading="lazy" />
                 </div>
-                <div className={`edu-connector ${edu.color}`}></div>
-              </div>
-
-              {/* Content */}
-              <div className="edu-content">
-                <div className="edu-header">
-                  <h3 className="edu-title">{edu.title}</h3>
-                  <span className="edu-duration">{edu.duration}</span>
+                <div className="edu-body">
+                  <header className="edu-head">
+                    <h2 className="edu-title">{edu.title}</h2>
+                    <span className={`badge ${edu.current ? "badge-live" : ""}`}>{edu.duration}</span>
+                  </header>
+                  <p className="edu-inst">{edu.institute}</p>
+                  <p className="muted">{edu.description}</p>
                 </div>
-
-                <p className="edu-institute">{edu.institute}</p>
-
-                <p className="edu-description">{edu.description}</p>
-              </div>
-
-            </div>
+              </TiltCard>
+            </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
-};
-
-export default Education;
+}
