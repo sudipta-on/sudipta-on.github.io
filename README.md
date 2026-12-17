@@ -25,18 +25,9 @@ Dark/light theme (toggle in the footer), mobile-first, pre-rendered SEO per rout
 
 ## Contact form
 
-Messages go to a small Google Apps Script web app that runs under your own
-Google account: it emails you (Reply-To set to the visitor) and logs every
-message to a Google Sheet. Setup steps are at the top of
-[`scripts/contact-form.gs`](scripts/contact-form.gs); then put the web app URL
-in `.env.local` (git-ignored) and rebuild:
-
-```
-VITE_APPS_SCRIPT_URL=https://script.google.com/macros/s/…/exec
-```
-
-Web3Forms (`VITE_WEB3FORMS_KEY`) or any JSON endpoint (`VITE_CONTACT_ENDPOINT`)
-also work. With none set, the form opens the visitor's email app instead.
+No backend or keys needed. Submitting the form opens Gmail's compose window in
+a new tab with the visitor's name, email, topic and message pre-filled; they
+press Send. A "use my email app" link (mailto:) is offered as an alternative.
 
 ## SEO
 

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiCopy, FiCheck, FiSend, FiMail, FiAlertCircle, FiClock, FiMapPin, FiExternalLink } from "react-icons/fi";
+import { FiCopy, FiCheck, FiSend, FiMail, FiClock, FiMapPin, FiExternalLink } from "react-icons/fi";
 import SectionHeading from "../components/ui/SectionHeading";
 import SocialLinks from "../components/ui/SocialLinks";
 import TiltCard from "../components/ui/TiltCard";
 import Reveal from "../components/ui/Reveal";
 import { SITE } from "../data/site";
-import { CONTACT_ENDPOINT, LIMITS, gmailUrl, mailtoUrl, sendMessage, validate } from "../lib/contact";
+import { LIMITS, gmailUrl, mailtoUrl, validate } from "../lib/contact";
 
 const TOPICS = [
   { id: "Research collaboration", hint: "A line about your group and the problem you have in mind helps a lot." },
@@ -63,9 +63,8 @@ function Field({ id, label, error, as = "input", aside, ...props }) {
 export default function Contact() {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
-  const [sent, setSent] = useState(null); // { name, email, topic, via, link, mailto, blocked }
-  const [errorMsg, setErrorMsg] = useState("");
+  const [status, setStatus] = useState("idle"); // idle | sending | sent
+  const [sent, setSent] = useState(null); // { name, link, mailto, blocked }
   const [copied, setCopied] = useState(false);
   const formRef = useRef(null);
 
@@ -75,7 +74,7 @@ export default function Contact() {
     if (errors[name]) setErrors((er) => ({ ...er, [name]: undefined }));
   };
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
     const errs = validate(form);
     setErrors(errs);
@@ -84,26 +83,8 @@ export default function Contact() {
       return;
     }
     if (form.website) return; // honeypot filled: silently drop bots
-
-    if (!CONTACT_ENDPOINT) {
-      openGmail();
-      return;
-    }
-
-    setStatus("sending");
-    try {
-      await sendMessage(form);
-      setSent({ ...who(), via: "form" });
-      setStatus("sent");
-      setForm(EMPTY);
-      window.gtag?.("event", "generate_lead", { method: "contact_form" });
-    } catch (err) {
-      setErrorMsg(err.message);
-      setStatus("error");
-    }
+    openGmail();
   };
-
-  const who = () => ({ name: form.name.trim().split(/\s+/)[0], email: form.email.trim(), topic: form.topic });
 
   /**
    * Opens a pre-filled Gmail compose tab. It must run inside the click itself
@@ -116,7 +97,7 @@ export default function Contact() {
     setStatus("sending"); // plays the send animation while the tab opens
     window.gtag?.("event", "generate_lead", { method: "gmail_compose" });
     setTimeout(() => {
-      setSent({ ...who(), via: "gmail", link, mailto: mailtoUrl(form), blocked: !win });
+      setSent({ name: form.name.trim().split(/\s+/)[0], link, mailto: mailtoUrl(form), blocked: !win });
       setStatus("sent");
     }, 900);
   };
@@ -184,33 +165,22 @@ export default function Contact() {
                   <motion.div key="sent" className="form-success" role="status"
                     initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>
                     <SuccessMark />
-                    {sent?.via === "gmail" ? (
-                      <>
-                        <motion.h2 {...rise(0)}>
-                          {sent.blocked ? "One more click" : `Almost there${sent.name ? `, ${sent.name}` : ""}!`}
-                        </motion.h2>
-                        <motion.p className="muted" {...rise(1)}>
-                          {sent.blocked
-                            ? "Your browser blocked the new tab. Open Gmail below; your message is already filled in."
-                            : <>Your message is ready in a new Gmail tab. Just press <strong>Send</strong> there and it reaches me.</>}
-                        </motion.p>
-                        <motion.div className="success-actions" {...rise(2)}>
-                          <a href={sent.link} target="_blank" rel="noopener noreferrer" className={`btn btn-sm ${sent.blocked ? "btn-primary" : "btn-ghost"}`}>
-                            {sent.blocked ? "Open Gmail" : "Open Gmail again"} <FiExternalLink aria-hidden="true" />
-                          </a>
-                          <a href={sent.mailto} className="text-link">Use my email app instead</a>
-                        </motion.div>
-                      </>
-                    ) : (
-                      <>
-                        <motion.h2 {...rise(0)}>Thanks{sent?.name ? `, ${sent.name}` : ""}! Message received.</motion.h2>
-                        <motion.p className="muted" {...rise(1)}>
-                          Your note about <strong>{sent?.topic?.toLowerCase()}</strong> is in my inbox. I’ll reply to <strong>{sent?.email}</strong>, usually within a few days.
-                        </motion.p>
-                      </>
-                    )}
+                    <motion.h2 {...rise(0)}>
+                      {sent.blocked ? "One more click" : `Almost there${sent.name ? `, ${sent.name}` : ""}!`}
+                    </motion.h2>
+                    <motion.p className="muted" {...rise(1)}>
+                      {sent.blocked
+                        ? "Your browser blocked the new tab. Open Gmail below; your message is already filled in."
+                        : <>Your message is ready in a new Gmail tab. Just press <strong>Send</strong> there and it reaches me.</>}
+                    </motion.p>
+                    <motion.div className="success-actions" {...rise(2)}>
+                      <a href={sent.link} target="_blank" rel="noopener noreferrer" className={`btn btn-sm ${sent.blocked ? "btn-primary" : "btn-ghost"}`}>
+                        {sent.blocked ? "Open Gmail" : "Open Gmail again"} <FiExternalLink aria-hidden="true" />
+                      </a>
+                      <a href={sent.mailto} className="text-link">Use my email app instead</a>
+                    </motion.div>
                     <motion.button type="button" className="btn btn-ghost btn-sm" {...rise(3)} onClick={() => { setStatus("idle"); setSent(null); }}>
-                      {sent?.via === "gmail" ? "Back to the form" : "Send another"}
+                      Back to the form
                     </motion.button>
                   </motion.div>
                 ) : (
@@ -245,22 +215,14 @@ export default function Contact() {
                       <input id="website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} />
                     </div>
 
-                    {status === "error" && (
-                      <p className="form-error" role="alert">
-                        <FiAlertCircle aria-hidden="true" /> Couldn’t send ({errorMsg}).{" "}
-                        <button type="button" className="text-link link-btn" onClick={openGmail}>Send via Gmail instead</button>
-                      </p>
-                    )}
 
                     <button type="submit" className={`btn btn-primary btn-block send-btn ${status === "sending" ? "is-sending" : ""}`}
                       disabled={status === "sending"} aria-busy={status === "sending"}>
                       <span className="send-plane" aria-hidden="true"><FiSend /></span>
-                      <span>{status === "sending" ? (CONTACT_ENDPOINT ? "Sending…" : "Opening Gmail…") : "Send message"}</span>
+                      <span>{status === "sending" ? "Opening Gmail…" : "Send message"}</span>
                     </button>
                     <p className="form-note muted">
-                      {CONTACT_ENDPOINT
-                        ? "Your details are only used to reply to you."
-                        : "Opens Gmail in a new tab with your message pre-filled. Just press Send."}
+                      Opens Gmail in a new tab with your message pre-filled. Just press Send.
                     </p>
                   </motion.div>
                 )}

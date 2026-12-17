@@ -1,24 +1,10 @@
 import { SITE } from "../data/site";
 
 /**
- * Contact submission.
- *
- *  - VITE_APPS_SCRIPT_URL    → your own Google Apps Script web app
- *    (scripts/contact-form.gs): emails you and logs to a Google Sheet.
- *  - VITE_WEB3FORMS_KEY set  → delivered by Web3Forms (https://web3forms.com).
- *    The access key is public by design: it only lets this form send to the
- *    inbox it was created for.
- *  - VITE_CONTACT_ENDPOINT   → any endpoint accepting a JSON POST (Formspree etc.).
- *  - none of these           → opens Gmail's compose window in a new tab with
- *    the message pre-filled (the visitor presses Send themselves).
+ * Contact form helpers. There is no backend: submitting opens Gmail's compose
+ * window in a new tab with the visitor's message pre-filled, and they press
+ * Send themselves. `mailtoUrl` is the "use my email app" alternative.
  */
-const APPS_SCRIPT_URL = import.meta.env.VITE_APPS_SCRIPT_URL || "";
-const WEB3FORMS_KEY = APPS_SCRIPT_URL ? "" : import.meta.env.VITE_WEB3FORMS_KEY || "";
-const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-
-export const CONTACT_ENDPOINT =
-  APPS_SCRIPT_URL || (WEB3FORMS_KEY ? WEB3FORMS_URL : import.meta.env.VITE_CONTACT_ENDPOINT || "");
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TIMEOUT_MS = 15_000;
 
@@ -49,65 +35,4 @@ export function gmailUrl(data) {
 export function mailtoUrl(data) {
   const body = `${data.message}\n\n— ${data.name} (${data.email})`;
   return `mailto:${SITE.email}?subject=${encodeURIComponent(subjectOf(data))}&body=${encodeURIComponent(body)}`;
-}
-
-function payload(data) {
-  const name = data.name.trim();
-  const email = data.email.trim();
-  const common = {
-    name,
-    email,
-    topic: data.topic || "",
-    message: data.message.trim(),
-    page: window.location.href,
-  };
-  if (APPS_SCRIPT_URL) {
-    return { ...common, subject: data.subject.trim(), website: data.website };
-  }
-  if (WEB3FORMS_KEY) {
-    // Field order here is the order shown in the delivered email.
-    return {
-      access_key: WEB3FORMS_KEY,
-      subject: `[Portfolio] ${subjectOf(data)}`,
-      from_name: `${name} via ${new URL(SITE.url).host}`,
-      replyto: email, // "Reply" in your inbox goes straight to the visitor
-      ...common,
-    };
-  }
-  return { ...common, subject: subjectOf(data), _replyto: email, _gotcha: data.website };
-}
-
-export async function sendMessage(data) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  let res;
-  try {
-    res = await fetch(CONTACT_ENDPOINT, {
-      method: "POST",
-      // Apps Script can't answer a CORS preflight, so send JSON as text/plain
-      // (a "simple" request); it redirects to the response, which fetch follows.
-      headers: APPS_SCRIPT_URL
-        ? { "Content-Type": "text/plain;charset=utf-8" }
-        : { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload(data)),
-      redirect: "follow",
-      signal: ctrl.signal,
-    });
-  } catch (err) {
-    throw new Error(err.name === "AbortError" ? "the server took too long to respond" : "network error, check your connection");
-  } finally {
-    clearTimeout(timer);
-  }
-
-  let json = null;
-  try {
-    json = await res.json();
-  } catch {
-    /* non-JSON body */
-  }
-  // Apps Script and Web3Forms report failures as { success: false, message }.
-  if (!res.ok || json?.success === false) {
-    const detail = json?.message || json?.errors?.map((e) => e.message).join(", ");
-    throw new Error(detail || `request failed (${res.status})`);
-  }
 }
