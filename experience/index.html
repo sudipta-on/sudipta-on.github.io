@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#05060f" />
+
+    <!-- Apply saved / system theme before first paint (prevents a flash). -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme = saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]')
+            .setAttribute("content", theme === "light" ? "#f5f7fb" : "#05060f");
+        } catch (e) {}
+      })();
+    </script>
+
+    <!--seo:start-->
+    <title>Experience, Projects &amp; Talks | Sudipta Majumder</title>
+    <meta name="description" content="Research experience, projects, talks and outreach, conferences (Qiskit Fall Fest, IndoML) and certifications of quantum machine learning researcher Sudipta Majumder." />
+    <meta name="keywords" content="Sudipta Majumder, quantum machine learning, quantum computing, quantum graph neural networks, quantum optimization, QAOA, Qiskit Advocate, QGNN, quantum control, reinforcement learning, IIT Kharagpur, physics PhD, Qiskit, QuTiP" />
+    <meta name="author" content="Sudipta Majumder" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://sudipta-on.github.io/experience/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sudipta Majumder" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://sudipta-on.github.io/experience/" />
+    <meta property="og:title" content="Experience, Projects &amp; Talks | Sudipta Majumder" />
+    <meta property="og:description" content="Research experience, projects, talks and outreach, conferences (Qiskit Fall Fest, IndoML) and certifications of quantum machine learning researcher Sudipta Majumder." />
+    <meta property="og:image" content="https://sudipta-on.github.io/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sudipta Majumder" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Experience, Projects &amp; Talks | Sudipta Majumder" />
+    <meta name="twitter:description" content="Research experience, projects, talks and outreach, conferences (Qiskit Fall Fest, IndoML) and certifications of quantum machine learning researcher Sudipta Majumder." />
+    <meta name="twitter:image" content="https://sudipta-on.github.io/og-image.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sudipta-on.github.io/#person","name":"Sudipta Majumder","givenName":"Sudipta","familyName":"Majumder","alternateName":"S. Majumder","description":"Physics PhD researcher at IIT Kharagpur working on quantum machine learning and quantum optimization (QAOA); Qiskit Advocate (Tier 1).","url":"https://sudipta-on.github.io/","image":"https://sudipta-on.github.io/profile.jpg","email":"mailto:sudiptam.iitkgp.phy@gmail.com","jobTitle":"CSIR Research Fellow (PhD Scholar), Department of Physics","affiliation":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Kharagpur","sameAs":"https://www.iitkgp.ac.in/"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Kharagpur"},{"@type":"CollegeOrUniversity","name":"University of Kalyani"}],"knowsAbout":["Quantum Machine Learning","Quantum Computing","Quantum Optimization","Quantum Approximate Optimization Algorithm","Quantum Graph Neural Networks","Quantum Control","Deep Reinforcement Learning","Open Quantum Systems"],"memberOf":{"@type":"ProgramMembership","programName":"Qiskit Advocate Program (Tier 1)","hostingOrganization":{"@type":"Organization","name":"IBM Quantum","url":"https://www.ibm.com/quantum"}},"homeLocation":{"@type":"Place","name":"West Bengal, India"},"sameAs":["https://github.com/sudipta-on","https://www.linkedin.com/in/sudipta-majumder/","https://scholar.google.com/citations?user=QufoZPUAAAAJ&hl=en","https://www.researchgate.net/profile/Sudipta-Majumder-3"]},{"@type":"WebSite","@id":"https://sudipta-on.github.io/#website","url":"https://sudipta-on.github.io/","name":"Sudipta Majumder — Portfolio","inLanguage":"en","publisher":{"@id":"https://sudipta-on.github.io/#person"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sudipta-on.github.io/"},{"@type":"ListItem","position":2,"name":"Experience","item":"https://sudipta-on.github.io/experience/"}]}</script>
+    <!--seo:end-->
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    <!-- Google Analytics: page views are sent by the app on every route change. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EP819KY4MT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-EP819KY4MT", { send_page_view: false });
+    </script>
+    <script type="module" crossorigin src="/assets/index-Bydo1jJG.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-DX7l6lwS.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-CArD1Vkf.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DdUYCs1Y.css">
+  </head>
+  <body>
+    <!--noscript:start--><noscript><main style="font-family:system-ui;max-width:720px;margin:4rem auto;padding:0 1rem"><nav><a href="/">Home</a> · <a href="/education/">Education</a> · <a href="/experience/">Experience</a> · <a href="/publications/">Publications</a> · <a href="/gallery/">Gallery</a> · <a href="/contact/">Contact</a></nav><h1>Experience, Projects &amp; Talks | Sudipta Majumder</h1><p>Research experience, projects, talks and outreach, conferences (Qiskit Fall Fest, IndoML) and certifications of quantum machine learning researcher Sudipta Majumder.</p><h2>Research experience</h2><ul><li><strong>Master’s Thesis Researcher</strong>, IIT Kharagpur (Aug 2024 – Apr 2025): Quantum control of quantum state evolution under weak measurement using deep reinforcement learning. Supervisor: Prof. Sonjoy Majumder.</li><li><strong>Summer Research Intern</strong>, IISER Bhopal (May – Jul 2024): Quantum Many-Body Problem using NetKet. Supervisor: Prof. Kuntal Roy.</li></ul>
+<h2>Projects</h2><ul><li><strong>PyAlert (pyalert-mail): Automated Job-Monitoring Utility</strong>: Developed and published a lightweight Python library on PyPI to automate email notifications and real-time monitoring for long-running computational and HPC jobs.</li><li><strong>QuantumVerse: Interactive Quantum Learning Platform</strong>: Built and deployed an interactive web platform for structured quantum computing education, concept exploration, and hands-on learning workflows.</li><li><strong>Chaos in Skies: Time-Series Analysis of Meteorological Parameters</strong>: Nonlinear dynamical and chaos-theoretic analysis of meteorological time series across major Indian cities to assess extreme weather predictability.</li><li><strong>Portable IoT Biometric Attendance System</strong>: Engineered a low-cost, standalone fingerprint authentication terminal on an ESP32 microcontroller within a ₹1,500 hardware budget.</li><li><strong>Numerical Solutions of the Schrödinger Equation</strong>: Developed a Python-based finite-difference eigensolver for the radial Schrödinger equation applied to the hydrogen atom.</li><li><strong>Dirac Equation &amp; the Prediction of Antiparticles</strong>: Theoretical review examining the relativistic formulation of the Dirac equation and its prediction of antimatter.</li></ul>
+<h2>Talks and outreach</h2><ul><li>Mentorship: <strong>Quantum Global Summer School 2026 - Mentor</strong>, QGSS26</li><li>Community: <strong>Qiskit Advocate · Tier 1</strong>, IBM Quantum Qiskit Advocate Program</li><li>Talk: <strong>AI for Connected Worlds: An Introduction to Graph Neural Networks</strong>, AI Horizons: Empowering Human Capital for Atmanirbhar Bharat</li><li>Mentorship: <strong>Teaching Assistant – Quantum Computing Workshop</strong>, Workshop on Quantum Computing &amp; Algorithms</li></ul>
+<h2>Conferences and workshops</h2><ul><li><strong>CoMSAR '26</strong>, Jadavpur University, Kolkata (2026), Poster Presenter</li><li><strong>WISER Summer School</strong>, WISER (2026), Participant</li><li><strong>Platinum Jubilee Conference on Contemporary Physics</strong>, IIT Kharagpur (2026), Poster Presenter</li><li><strong>Quantum Machine Learning for Healthcare</strong>, India AI Pre-Summit (2026), Participant</li><li><strong>Indian Symposium on Machine Learning (IndoML)</strong>, BITS Hyderabad (2025), Participant</li><li><strong>Qiskit Fall Fest 2025</strong>, IISc Bangalore (2025), Participant</li><li><strong>Familiarisation Workshop on Quantum Computing</strong>, IISc Bengaluru (2025), Participant</li><li><strong>Qiskit Fall Fest 2024</strong>, BITS Pilani Goa × IBM Quantum (2024), Hackathon runner-up</li></ul>
+<h2>Certifications</h2><ul><li><strong>IBM Certified Quantum Computation using Qiskit v2.X Developer – Associate</strong>, IBM Quantum (2026)</li><li><strong>Qiskit Global Summer School 2025</strong>, IBM Quantum (2025)</li><li><strong>Machine Learning Specialization</strong>, DeepLearning.AI · Coursera (2024)</li><li><strong>Crash Course on Python</strong>, Google · Coursera (2023)</li></ul><p>Enable JavaScript for the full interactive experience.</p></main></noscript><!--noscript:end-->
+    <div id="root"></div>
+  </body>
+</html>
