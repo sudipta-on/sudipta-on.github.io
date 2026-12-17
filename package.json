@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist --dotfiles"
+    "deploy": "gh-pages -d dist --dotfiles -r https://github.com/sudipta-on/sudipta-on.github.io.git -b gh-pages -m \"Deploy portfolio\""
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
